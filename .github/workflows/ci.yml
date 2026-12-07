@@ -1,14 +1,21 @@
-name: My First YAML Project
 
-student:
-  name: Sumiyya
-  program: BSCS
-  semester: 7
+name: My First CI Workflow
 
-subjects:
-  - HTML
-  - CSS
-  - Python
-  - Java
+on:
+  push:
+    branches:
+      - main
 
-status: active
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Welcome Message
+        run: echo "Hello Sumiyya! My first GitHub Actions workflow is running."
+
+      - name: Show Date
+        run: date
