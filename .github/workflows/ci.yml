@@ -1,0 +1,14 @@
+name: My First YAML Project
+
+student:
+  name: Sumiyya
+  program: BSCS
+  semester: 7
+
+subjects:
+  - HTML
+  - CSS
+  - Python
+  - Java
+
+status: active
