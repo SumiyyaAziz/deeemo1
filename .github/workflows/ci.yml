@@ -1,21 +1,39 @@
-
-name: My First CI Workflow
+name: University Website CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
-  first-job:
+  build:
+    name: Build and Validate
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Welcome Message
-        run: echo "Hello Sumiyya! My first GitHub Actions workflow is running."
+      - name: Verify Website File
+        run: test -f index.html
 
-      - name: Show Date
-        run: date
+      - name: Validate HTML Structure
+        run: |
+          grep -qi "<html" index.html
+          grep -qi "</html>" index.html
+          echo "Basic HTML structure is valid"
+
+  test:
+    name: Run Website Tests
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Test Required Content
+        run: |
+          grep -qi "University Portal" index.html
+          grep -qi "Department of Computer Science" index.html
+          echo "All content tests passed"
